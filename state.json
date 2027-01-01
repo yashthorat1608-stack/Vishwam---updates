@@ -23,7 +23,7 @@
   ]
  },
  "Andaman & Nicobar": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -49,7 +49,7 @@
   ]
  },
  "Assam": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -496,7 +496,7 @@
   ]
  },
  "Jammu & Kashmir": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -514,7 +514,7 @@
   ]
  },
  "Karnataka KEA": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -645,7 +645,7 @@
   ]
  },
  "Mizoram": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -732,12 +732,12 @@
   "seen": []
  },
  "Rajasthan": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
  "Sikkim": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
@@ -1012,22 +1012,22 @@
   ]
  },
  "Tripura": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
  "Uttar Pradesh": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
  "Uttar Pradesh AYUSH": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
  "Uttarakhand": {
-  "fails": 1,
+  "fails": 2,
   "ready": false,
   "seen": []
  },
