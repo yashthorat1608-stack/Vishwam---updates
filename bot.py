@@ -3,6 +3,8 @@ Secrets come only from the environment: BOT_TOKEN, CHAT_ID. Never write them her
 import hashlib, json, os, re, socket, ssl, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
+import xml.etree.ElementTree as ET
+
 import requests
 from requests.adapters import HTTPAdapter
 from bs4 import BeautifulSoup
@@ -42,8 +44,8 @@ SITES = [
     ("Himachal Pradesh", "https://amruhp.ac.in", True),
     ("Jammu & Kashmir", "https://jkbopee.gov.in", True),
     ("Jharkhand", "https://jceceb.jharkhand.gov.in", True),
-    ("Kerala", "https://cee.kerala.gov.in", True),
-    ("Madhya Pradesh", "https://dme.mponline.gov.in", True),
+    ("Kerala", "https://cee.kerala.gov.in", True, "follow"),
+    ("Madhya Pradesh", "https://dme.mponline.gov.in", True, "follow text"),
     ("Madhya Pradesh AYUSH", "https://ayush.mponline.gov.in/Portal/Services/AYUSH/UG_STATE/Profile/Instructions.aspx?tab=tab4", True),
     ("Manipur", "http://manipurhealthdirectorate.mn.gov.in", True),
     ("Meghalaya (NEIGRIHMS)", "https://neigrihms.gov.in", True),
@@ -62,6 +64,14 @@ SITES = [
     ("Uttarakhand", "https://hnbumu.ac.in", True),
     ("West Bengal", "https://wbmcc.nic.in", True),
 ]
+# Some official sites (Karnataka, UP AYUSH, Rajasthan...) refuse servers outside India, so
+# two medical admission news sites are watched as well. They are always labelled as news.
+NEWS = " - NEWS (not official)"
+SITES += [
+    ("Edufever" + NEWS, "https://www.edufever.com/feed/", "news"),
+    ("Medical Dialogues" + NEWS,
+     "https://medicaldialogues.in/news/education/medical-admissions", "news"),
+]
 
 STATE = os.environ.get("STATE_FILE", "state.json")
 API = os.environ.get("TG_API", "https://api.telegram.org")
@@ -76,7 +86,7 @@ TOPIC = re.compile(r"neet|aiapget|\bdnb\b|mbbs|bams|bhms|\bb\.?p\.?t\b|physiothe
                    r"counsel|stray|mop.?up|allotment|seat.?matrix|merit.?list|ug.?med", re.I)
 DULL = re.compile(r"^(view|download|click here|read more|pdf|here|new|open|english|hindi)?"
                   r"[\s\d.()\[\]kmb:-]*$", re.I)
-ACTION = re.compile(r"regist|appl(y|ication)|admit card|city (intimation|allot)|result|score ?card|"
+ACTION = re.compile(r"regist|deadline|last date|cut-?off|percentile|appl(y|ication)|admit card|city (intimation|allot)|result|score ?card|"
                     r"answer key|correction|bulletin|exam(ination)? (date|schedule|cent)|time ?table|date ?sheet|postpone|extend|re-?exam|omr|notice|schedule|merit|stray|"
                     r"seat matrix|allotment|round", re.I)
 # Only MBBS, BAMS, BHMS and physiotherapy, UG and PG, are wanted. A title that names only other
@@ -85,7 +95,7 @@ WANT = re.compile(r"mbbs|aiapget|\bm\.?d\b|\bm\.?s\b|\bdnb\b|bams|bhms|ayurved|h
 OTHER = re.compile(r"nursing|\bb\.?d\.?s\b|\bm\.?d\.?s\b|dental|bums|unani|bsms|siddha|bnys|naturopath|"
                    r"paramedic|allied health|veterinary|b\.?v\.?sc|pharm|baslp|optometry|radiolog|"
                    r"\bgnm\b|\banm\b|d\.?m\.?l\.?t", re.I)
-INNER = re.compile(r"neet|ayush|medical", re.I)
+INNER = re.compile(r"neet|ayush|medical|counsell?ing|keam|/(pgm|pga|mdh|dnbmbbs)20", re.I)
 MARK = "#t="                      # marks an item that is not a PDF
 
 
@@ -229,6 +239,25 @@ def extract(html, page, rule, opts=""):
     return found, total, inner
 
 
+def headlines(body, page):
+    """Admission headlines from an RSS feed or from a page of links."""
+    found, total = {}, 0
+    if body.lstrip()[:200].lower().startswith((b"<?xml", b"<rss")):
+        items = [(i.findtext("title") or "", (i.findtext("link") or "").strip())
+                 for i in ET.fromstring(body.strip()).iter("item")]
+    else:
+        items = [(a.get_text(" ", strip=True), urljoin(page, a["href"]))
+                 for a in BeautifulSoup(body, "html.parser").find_all("a", href=True)]
+    for title, link in items:
+        title = " ".join(title.split())
+        if len(title) < 30 or not link.startswith("https://"):
+            continue
+        total += 1
+        if wanted(title, True) and ACTION.search(title):
+            found.setdefault(mark(link, title), title[:300])
+    return found, total
+
+
 def get_page(site):
     name, page, rule = site[:3]
     opts = site[3] if len(site) > 3 else ""
@@ -237,8 +266,11 @@ def get_page(site):
         try:
             r = fetch(page, timeout=(15, 40))
             r.raise_for_status()
+            if rule == "news":
+                found, total = headlines(r.content, r.url)
+                return name, found, total, ""
             found, total, inner = extract(r.content, r.url, rule, opts)
-            for url in inner[:6]:
+            for url in inner[:8]:
                 try:
                     q = fetch(url, timeout=(15, 40))
                     q.raise_for_status()
