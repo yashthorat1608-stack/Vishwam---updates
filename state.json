@@ -80,7 +80,7 @@
  },
  "Andaman & Nicobar": {
   "error": "ConnectionError  HTTPSConnectionPool(host='collegeadmission.andaman.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='collegeadmission.andaman.gov.in', port=443): Failed to resolve",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -107,8 +107,8 @@
   ]
  },
  "Assam": {
-  "error": "ConnectTimeout  HTTPSConnectionPool(host='dme.assam.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='dme.assam.gov.in', port=443) at 0x7f9d040ec050>, 'Connection to dme.assam.gov",
-  "fails": 5,
+  "error": "ConnectTimeout  HTTPSConnectionPool(host='dme.assam.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='dme.assam.gov.in', port=443) at 0x7fece44c8b90>, 'Connection to dme.assam.gov",
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -634,8 +634,8 @@
   ]
  },
  "Jammu & Kashmir": {
-  "error": "ConnectTimeout  HTTPSConnectionPool(host='jkbopee.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='jkbopee.gov.in', port=443) at 0x7f9d0409c550>, 'Connection to jkbopee.gov.in ti",
-  "fails": 5,
+  "error": "ConnectTimeout  HTTPSConnectionPool(host='jkbopee.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='jkbopee.gov.in', port=443) at 0x7fed023a1e50>, 'Connection to jkbopee.gov.in ti",
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -656,8 +656,8 @@
   ]
  },
  "Karnataka KEA": {
-  "error": "ConnectTimeout  HTTPSConnectionPool(host='cetonline.karnataka.gov.in', port=443): Max retries exceeded with url: /kea/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='cetonline.karnataka.gov.in', port=443) at 0x7f9d040eca50>, 'Con",
-  "fails": 5,
+  "error": "ConnectTimeout  HTTPSConnectionPool(host='cetonline.karnataka.gov.in', port=443): Max retries exceeded with url: /kea/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='cetonline.karnataka.gov.in', port=443) at 0x7fece44c9450>, 'Con",
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -676,7 +676,8 @@
    "https://cee.kerala.gov.in/dnbmbbs2026/allotlist#t=9108763ab663",
    "https://cee.kerala.gov.in/dnbmbbs2026/ranklist#t=7dfdfbd4a1fe",
    "https://cee.kerala.gov.in/keam2025/allotlist#t=9108763ab663",
-   "https://cee.kerala.gov.in/keam2026/list/defect_list_medical.pdf"
+   "https://cee.kerala.gov.in/keam2026/list/defect_list_medical.pdf",
+   "https://cee.kerala.gov.in/keam2026/allotlist#t=9108763ab663"
   ]
  },
  "MCC (All India MBBS/BDS)": {
@@ -695,7 +696,11 @@
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611201704116394.pdf",
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611171489708965.pdf",
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/2026111367808523.pdf",
-   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611131910898804.pdf"
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/11/202611131910898804.pdf",
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2027/01/202701021005105249.pdf",
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2027/01/20270102644493794.pdf",
+   "https://x.com/share?url=https://mcc.nic.in/document-category/current-events/&via=TWITTER_HANDLE&text=VIRTUAL+VACANCY+ROUND+3+%28MD%2F+MS+%2FDNB%29+%E2%80%93+PG+COUNSELLING+2026+dated+02.01.2027.pdf",
+   "https://www.facebook.com/sharer/sharer.php?u=https://mcc.nic.in/document-category/current-events/&t=VIRTUAL+VACANCY+ROUND+3+%28MD%2F+MS+%2FDNB%29+%E2%80%93+PG+COUNSELLING+2026+dated+02.01.2027.pdf"
   ]
  },
  "MCC PG News": {
@@ -721,7 +726,10 @@
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/12/202612031818184912.pdf",
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610051847554726.pdf",
    "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/10/202610121388624358.pdf",
-   "https://mcc.nic.in/pg-medical-counselling/#t=19c46d56c665"
+   "https://mcc.nic.in/pg-medical-counselling/#t=19c46d56c665",
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2027/01/202701022107088145.pdf",
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2027/01/202701021005105249.pdf",
+   "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2027/01/20270102644493794.pdf"
   ]
  },
  "MCC UG News": {
@@ -869,7 +877,8 @@
    "https://medicaldialogues.in/news/education/medical-admissions/tn-pg-medical-admissions-2026-revised-round-3-counselling-schedule-to-be-released-after-mcc-announcement-186221#t=901611ae2ec1",
    "https://medicaldialogues.in/news/education/medical-admissions/neet-pg-2026-counselling-delay-leaves-candidates-uncertain-doctors-demand-round-3-commencement-systemic-reforms-186209#t=ca29cd4216a4",
    "https://medicaldialogues.in/news/education/ayush/knruhs-opens-stray-vacancy-counselling-for-pg-ayush-admissions-warns-of-rs-1-lakh-penalty-186185#t=36dc8b10579a",
-   "https://medicaldialogues.in/news/education/ayush/knruhs-opens-stray-vacancy-counselling-for-pg-ayush-admissions-warns-of-rs-1-lakh-penalty-186185#t=327c1f7f86d8"
+   "https://medicaldialogues.in/news/education/ayush/knruhs-opens-stray-vacancy-counselling-for-pg-ayush-admissions-warns-of-rs-1-lakh-penalty-186185#t=327c1f7f86d8",
+   "https://medicaldialogues.in/news/education/medical-admissions/neet-pg-counselling-2026-mcc-allows-resigned-candidates-to-participate-in-round-3-opens-choice-unlocking-facility-186484#t=aa8fbef0c165"
   ]
  },
  "Meghalaya (NEIGRIHMS)": {
@@ -941,14 +950,75 @@
  },
  "Mizoram": {
   "error": "HTTPError 403 403 Client Error: Forbidden for url: https://highereducation.mizoram.gov.in/",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
  "NBEMS NEET PG": {
   "fails": 0,
-  "ready": false,
-  "seen": []
+  "marks": true,
+  "ready": true,
+  "seen": [
+   "https://natboard.edu.in/aboutdept?x=conf#t=42fa2a0abfbb",
+   "https://natboard.edu.in/registered1#t=b1a755d01ffc",
+   "https://natboard.edu.in/deptnotice#t=c2b586f157eb",
+   "https://natboard.edu.in/cns.php#t=02b0773fe635",
+   "https://natboard.edu.in/Sangam/Press/Press Release-Press Information Bureau.pdf",
+   "https://exam.natboard.edu.in/grievances.php?page=main#t=20edfa74109b",
+   "https://nbe.edu.in/IB/Information%20Bulletin%20FET%202021%20-%20Final%20version%20for%20Website.pdf",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/73458/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/18cDCcUNR2sDWMuSzp7LNcVDG2HMp2a_s/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/67099//Index.html#t=2925c2f5f881",
+   "https://www.digialm.com/per/g01/pub/1258/EForms/image/FET_2019_Bulletin.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/61896//Index.html#t=2925c2f5f881",
+   "https://www.natboard.edu.in/NewWeb/stage-site/notices/Performance_Report_-_FMGE_2019.pdf",
+   "https://www.natboard.edu.in/pdoof/pbnotice2019/FMGE_performance_report.pdf?h88233erhx90wsd0q2wk2s2ks2weuigfu3g77844jh89de",
+   "https://www.natboard.edu.in/pdoof/pnotice2015/FMGE%20MOHFW.pdf?h88233erhx90wsd0q2wk2s2ks2weuigfu3g77844jh89de",
+   "https://nbe.edu.in/IB/FMGEDEC2021_IB.pdf",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/73570/Index.html#t=2925c2f5f881",
+   "https://nbe.edu.in/IB/Information%20Bulletin%20FMGE%20June%202021%20-%20Final%20version%20for%20website.pdf",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/70791/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1WPeIuGdY7siyWBckYNHwO3ayzhJs25Bv/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/68092/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1aaFOZ9q0jdfhY_hqmCLbf42fQfsUL3sR/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/65317//Index.html#t=2925c2f5f881",
+   "https://www.digialm.com/per/g01/pub/1258/EForms/image/pdf1/Information_Bulletin_FMGE_Dec_2019.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/63040/Index.html#t=2925c2f5f881",
+   "https://cdn3.digialm.com/per/g21/pub/1815/EForms/image/FMGE-2019-Information-Bulletin_English.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/60431//Index.html#t=2925c2f5f881",
+   "https://natboard.edu.in/viewUpload?xyz=aDZadzVxLzgzVGlMTW5FSHIrekVlQT09#t=9236901fc778",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/73317/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1eQLXKiG6-Q2cwaU5GanpWuVtj4LjHDqu/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/65870/Index.html#t=2925c2f5f881",
+   "https://www.digialm.com/per/g01/pub/1258/EForms/image/NBE-NEET-SS-2019-Bulletin.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/60508/Index.html#t=2925c2f5f881",
+   "https://nbe.edu.in/IB/Information%20Bulletin%20DNB%20PDCET%202021%20-%20Final%20Version%20for%20website.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/70335//Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1rszoPbSAmVu1xorPFnvwJ0cMFP4NUBjY/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/63039/Index.html#t=2925c2f5f881",
+   "https://cdn3.digialm.com/per/g21/pub/1815/EForms/image/DNB_PDCET_Jan_2019_admission_session.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/58006//Index.html#t=2925c2f5f881",
+   "https://nbe.edu.in/IB/Information%20Bulletin%20NEET-PG%202021%20-%20Final%20Version%20for%20website.pdf",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/68635/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/140rq0y37jBUd8Jif4eS22BmLdkk1JKPG/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/63104//Index.html#t=2925c2f5f881",
+   "https://cdn.digialm.com/per/g01/pub/1258/EForms/image/NEET-PG_2019.pdf",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/57907/Index.html#t=2925c2f5f881",
+   "https://nbe.edu.in/IB/Information%20Bulletin%20FET%202021-FPIS%20-%20Final%20version%20for%20Webiste.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/67099/Index1.html#t=2925c2f5f881",
+   "https://cdn3.digialm.com/EForms/configuredHtml/1815/74367/Index.html#t=2925c2f5f881",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/68422/Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1U-g_U3XzMNYNVSQA189oPruz2RAg-xSs/view#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/63027/Index.html#t=2925c2f5f881",
+   "https://www.digialm.com/per/g01/pub/1258/EForms/image/NEET_MDS_18_10_2018.pdf",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/58074//Index.html#t=2925c2f5f881",
+   "https://drive.google.com/file/d/1WmFcaFZhEAaRFrBBgTGUENX81cQwQkVT/view?usp=sharing#t=9236901fc778",
+   "https://cdn3.digialm.com:443//EForms/configuredHtml/1815/94357/Index.html#t=2925c2f5f881",
+   "https://nbe.edu.in/IB/IB%20NEET-PG%202025.pdf",
+   "https://natboard.edu.in/viewUpload?xyz=VU8rdjBwMzBGRjRNSDhhRHlsMWdXdz09#t=9236901fc778",
+   "https://cdn3.digialm.com//EForms/configuredHtml/1815/88570/Index.html#t=2925c2f5f881",
+   "https://natboard.edu.in/pdoof/User_Manual_NEETPG_2024.pdf"
+  ]
  },
  "NTA (NEET and AIAPGET)": {
   "fails": 0,
@@ -1754,13 +1824,13 @@
  },
  "Rajasthan": {
   "error": "ConnectionError  HTTPSConnectionPool(host='rajugneet.gov.in', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='rajugneet.gov.in', port=443): Failed to resolve 'rajugneet.gov.in' ([Errno -2",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
  "Sikkim": {
   "error": "ConnectionError  HTTPSConnectionPool(host='sikkimhrdd.org', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='sikkimhrdd.org', port=443): Failed to resolve 'sikkimhrdd.org' ([Errno -2] Name",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -2082,7 +2152,17 @@
    "https://tnmedicalselection.net/news/17062026235956.pdf",
    "https://tnmedicalselection.net/news/22062026063927.pdf",
    "https://tnmedicalselection.net/news/25082026005326.pdf",
-   "https://tnmedicalselection.net/news/18092026062503.pdf"
+   "https://tnmedicalselection.net/news/18092026062503.pdf",
+   "https://tnmedicalselection.net/news/03102026035635.pdf",
+   "https://tnmedicalselection.net/news/04102026043736.pdf",
+   "https://tnmedicalselection.net/news/05102026001646.pdf",
+   "https://tnmedicalselection.net/news/10102026063541.pdf",
+   "https://tnmedicalselection.net/news/07102026061217.pdf",
+   "https://tnmedicalselection.net/news/07102026235718.pdf",
+   "https://tnmedicalselection.net/news/12102026231648.pdf",
+   "https://tnmedicalselection.net/news/21102026223500.pdf",
+   "https://tnmedicalselection.net/news/16112026045209.pdf",
+   "https://tnmedicalselection.net/news/16112026045309.pdf"
   ]
  },
  "Telangana": {
@@ -2102,8 +2182,8 @@
   ]
  },
  "Tripura": {
-  "error": "ConnectTimeout  HTTPSConnectionPool(host='dme.tripura.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='dme.tripura.gov.in', port=443) at 0x7f9d0409cb90>, 'Connection to dme.tripu",
-  "fails": 5,
+  "error": "ConnectTimeout  HTTPSConnectionPool(host='dme.tripura.gov.in', port=443): Max retries exceeded with url: / (Caused by ConnectTimeoutError(<HTTPSConnection(host='dme.tripura.gov.in', port=443) at 0x7fed023a02d0>, 'Connection to dme.tripu",
+  "fails": 6,
   "ready": false,
   "seen": []
  },
@@ -2124,13 +2204,13 @@
  },
  "Uttar Pradesh AYUSH": {
   "error": "ReadTimeout  HTTPSConnectionPool(host='upayushcounseling.upsdc.gov.in', port=443): Read timed out. (read timeout=15)",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
  "Uttarakhand": {
   "error": "HTTPError 404 404 Client Error: Not Found for url: https://hnbumu.ac.in/",
-  "fails": 5,
+  "fails": 6,
   "ready": false,
   "seen": []
  },
