@@ -1,6 +1,6 @@
 """Vishwam Updates: posts new official counselling notices (PDF) to a Telegram group.
 Secrets come only from the environment: BOT_TOKEN, CHAT_ID. Never write them here."""
-import hashlib, json, os, re, ssl, sys, time
+import hashlib, json, os, re, socket, ssl, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import unquote, urldefrag, urljoin, urlparse
 import requests
@@ -17,8 +17,11 @@ SITES = [
     ("AACCC UG (AYUSH)", "https://aaccc.gov.in/news-events-ug/", False),
     ("AACCC (AYUSH)", "https://aaccc.gov.in/", False, "text"),
     ("MCC UG News", "https://mcc.nic.in/ug-medical-counselling/", False, "text"),
+    ("MCC PG News", "https://mcc.nic.in/pg-medical-counselling/", False, "text"),
+    ("AACCC PG (AIAPGET)", "https://aaccc.gov.in/news-events-pg/", False),
+    ("NBEMS NEET PG", "https://natboard.edu.in/viewnbeexam?exam=neetpg", False, "text"),
     ("NTA NEET UG", "https://neet.nta.nic.in/", False, "text"),
-    ("NTA (all exams, NEET only)", "https://nta.ac.in/NoticeBoardArchive", "neet"),
+    ("NTA (NEET and AIAPGET)", "https://nta.ac.in/NoticeBoardArchive", "neet"),
     ("Maharashtra CET Cell", "https://cet.maharashtra.gov.in/notices/", True),
     ("Maharashtra CET Home", "https://cet.maharashtra.gov.in/", True, "follow"),
     ("Maharashtra NEET UG Portal", "https://medical2026.mahacet.org/", False),
@@ -69,14 +72,19 @@ FAIL_ALERT = 12                  # consecutive failed runs before telling the gr
 HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                          "(KHTML, like Gecko) Chrome/130.0 Safari/537.36",
            "Accept-Language": "en-IN,en;q=0.9"}
-TOPIC = re.compile(r"neet|mbbs|\bbds\b|bams|bhms|bums|bsms|bnys|\bbpt\b|\bbot\b|baslp|physiotherap|nursing|"
-                   r"paramedical|allied health|veterinary|bvsc|dental|ayush|ayurved|hom(o|oe)opath|medical|"
+TOPIC = re.compile(r"neet|aiapget|\bdnb\b|mbbs|bams|bhms|\bb\.?p\.?t\b|physiotherap|ayush|ayurved|hom(o|oe)opath|medical|"
                    r"counsel|stray|mop.?up|allotment|seat.?matrix|merit.?list|ug.?med", re.I)
 DULL = re.compile(r"^(view|download|click here|read more|pdf|here|new|open|english|hindi)?"
                   r"[\s\d.()\[\]kmb:-]*$", re.I)
 ACTION = re.compile(r"regist|appl(y|ication)|admit card|city (intimation|allot)|result|score ?card|"
                     r"answer key|correction|bulletin|exam(ination)? (date|schedule|cent)|time ?table|date ?sheet|postpone|extend|re-?exam|omr|notice|schedule|merit|stray|"
                     r"seat matrix|allotment|round", re.I)
+# Only MBBS, BAMS, BHMS and physiotherapy, UG and PG, are wanted. A title that names only other
+# courses is dropped; one that names both, or no course at all, is kept.
+WANT = re.compile(r"mbbs|aiapget|\bm\.?d\b|\bm\.?s\b|\bdnb\b|bams|bhms|ayurved|hom(o|oe)opath|physiotherap|\bb\.?p\.?t\b", re.I)
+OTHER = re.compile(r"nursing|\bb\.?d\.?s\b|\bm\.?d\.?s\b|dental|bums|unani|bsms|siddha|bnys|naturopath|"
+                   r"paramedic|allied health|veterinary|b\.?v\.?sc|pharm|baslp|optometry|radiolog|"
+                   r"\bgnm\b|\banm\b|d\.?m\.?l\.?t", re.I)
 INNER = re.compile(r"neet|ayush|medical", re.I)
 MARK = "#t="                      # marks an item that is not a PDF
 
@@ -86,25 +94,61 @@ class TelegramError(Exception): pass
 
 class OldTLS(HTTPAdapter):
     """Some government servers need older TLS settings. Certificates are still checked."""
+    def __init__(self, extra=None):
+        self.extra = extra
+        super().__init__()
+
     def init_poolmanager(self, *a, **k):
         ctx = ssl.create_default_context()
+        # The chain must still end at a trusted root, whatever extra link we add.
+        ctx.verify_flags &= ~getattr(ssl, "VERIFY_X509_PARTIAL_CHAIN", 0)
+        if self.extra:
+            ctx.load_verify_locations(cadata=self.extra)
         ctx.set_ciphers("DEFAULT@SECLEVEL=1")
         ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
         return super().init_poolmanager(*a, ssl_context=ctx, **k)
 
 
+def missing_link(host, port):
+    """Some servers forget to send the middle certificate. Their own certificate says
+    where to download it; browsers do the same."""
+    ctx = ssl.create_default_context()
+    ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE   # only to read the certificate
+    ctx.set_ciphers("DEFAULT@SECLEVEL=1")
+    ctx.options |= getattr(ssl, "OP_LEGACY_SERVER_CONNECT", 0x4)
+    with socket.create_connection((host, port), timeout=15) as c:
+        with ctx.wrap_socket(c, server_hostname=host) as t:
+            der = t.getpeercert(True)
+    # "CA Issuers" entry: its identifier, then tag 0x86, a length byte and the address.
+    m = re.search(rb"\x2b\x06\x01\x05\x05\x07\x30\x02\x86(.)", der, re.S)
+    if not m:
+        return None
+    url = der[m.end():m.end() + m.group(1)[0]].decode("ascii")
+    data = requests.get(url, headers=HEADERS, timeout=15).content
+    return ssl.PEM_cert_to_DER_cert(data.decode()) if data.startswith(b"-----") else data
+
+
 def fetch(url, **kw):
     try:
         return requests.get(url, headers=HEADERS, **kw)
-    except requests.exceptions.SSLError:
+    except requests.exceptions.SSLError as e:
+        extra = None
+        p = urlparse(url)
+        if "local issuer" in str(e):
+            try:
+                extra = missing_link(p.hostname, p.port or 443)
+            except (OSError, ValueError) as problem:
+                print(f"  no middle certificate for {p.hostname}: {type(problem).__name__}")
         ses = requests.Session()
-        ses.mount("https://", OldTLS())
+        ses.mount("https://", OldTLS(extra))
         return ses.get(url, headers=HEADERS, **kw)
 
 
 def wanted(text, rule):
+    if OTHER.search(text) and not WANT.search(text):
+        return False
     if rule == "neet":
-        return "neet" in text.lower()
+        return bool(re.search("neet|aiapget", text, re.I))
     return not rule or bool(TOPIC.search(text))
 
 
@@ -179,7 +223,7 @@ def extract(html, page, rule, opts=""):
                    for a in box.find_all("a", href=True)):
                 continue
             text = " ".join(box.get_text(" ", strip=True).split())
-            if 25 <= len(text) <= 300 and TOPIC.search(text) and ACTION.search(text):
+            if 25 <= len(text) <= 300 and wanted(text, rule or True) and ACTION.search(text):
                 total += 1
                 found.setdefault(mark(page, text), text)
     return found, total, inner
@@ -282,7 +326,7 @@ def main():
     with ThreadPoolExecutor(8) as pool:
         results = list(pool.map(get_page, SITES))
     everywhere = {u for s in state.values() for u in s.get("seen", [])}
-    ok, bad, empty, problem = [], [], [], False
+    ok, bad, empty, stopped, problem = [], [], [], [], False
     for name, links, total, error in results:
         s = state.setdefault(name, {"seen": [], "fails": 0, "ready": False})
         if links is None:
@@ -290,11 +334,8 @@ def main():
             s["error"] = error
             bad.append(name)
             print(f"FAIL  {name}: {error}")
-            if s["fails"] == FAIL_ALERT and not first:
-                try:
-                    tg("sendMessage", chat_id=chat, text=f"⚠️ The bot cannot open the {name} website right now. Please check it yourself.")
-                except TelegramError as e:
-                    print("  alert not sent:", e)
+            if s["fails"] == FAIL_ALERT and s["ready"]:
+                stopped.append(name)
             continue
         s["fails"] = 0
         s.pop("error", None)
@@ -330,6 +371,12 @@ def main():
             save(state)
         # Keep everything still on the page, plus recent history.
         s["seen"] = [u for u in s["seen"][:-1500] if u in links] + s["seen"][-1500:]
+    if stopped:
+        try:
+            tg("sendMessage", chat_id=chat, text="⚠️ The bot can no longer open these websites. "
+               "Please check them yourself:\n" + "\n".join(stopped))
+        except TelegramError as e:
+            print("  alert not sent:", e)
     if first:
         text = f"✅ Vishwam Updates is now running.\n\nNotices found on: {len(ok)} websites"
         if empty:
